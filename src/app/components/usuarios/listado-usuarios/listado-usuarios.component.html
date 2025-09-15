@@ -1,0 +1,30 @@
+<div class="container mt-4">
+  <h2>Usuarios</h2>
+  <button class="btn btn-primary mb-3" routerLink="/crearUsuarios">Crear Usuarios</button>
+  <table class="table table-bordered table-hover">
+    <thead class="table-dark">
+      <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Correo</th>
+        <th>Contraseña</th>
+        <th>Rol</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let usuarios of usuarios">
+        <td>{{ usuarios.id }}</td>
+        <td>{{ usuarios.nombre }}</td>
+        <td>{{ usuarios.email }}</td>
+        <td>{{ usuarios.contrasena }}</td>
+        <td>{{ usuarios.rol }}</td>
+        <td>
+          <button class="btn btn-sm btn-warning me-2" [routerLink]="['/editarUsuarios', usuarios.id]">Editar</button>
+          <button  *ngIf="usuarios.id !== undefined"  class="btn btn-sm btn-danger" (click)="eliminar(usuarios.id!)"> Eliminar</button>
+
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

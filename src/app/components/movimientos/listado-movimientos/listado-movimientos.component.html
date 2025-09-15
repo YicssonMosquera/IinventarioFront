@@ -1,0 +1,30 @@
+<div class="container mt-4">
+  <h2>Movimientos</h2>
+  <button class="btn btn-primary mb-3" routerLink="/crearMovimientos">Registrar Movimeintos</button>
+  <table class="table table-bordered table-hover">
+    <thead class="table-dark">
+      <tr>
+        <th>ID</th>
+        <th>Inventario</th>
+        <th>Tipo</th>
+        <th>Cantidad</th>
+        <th>UsuarioId</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let movimientos of movimientos">
+        <td>{{ movimientos.id }}</td>
+        <td>{{ movimientos.inventarioId }}</td>
+        <td>{{ movimientos.tipo }}</td>
+        <td>{{ movimientos.cantidad }}</td>
+        <td>{{ movimientos.usuarioId }}</td>
+        <td>
+          <button class="btn btn-sm btn-warning me-2" [routerLink]="['/editarMovimientos', movimientos.id]">Editar</button>
+          <button  *ngIf="movimientos.id !== undefined"  class="btn btn-sm btn-danger" (click)="eliminar(movimientos.id!)"> Eliminar</button>
+
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

@@ -1,0 +1,28 @@
+<div class="container mt-4">
+  <h2>Productos</h2>
+  <button class="btn btn-primary mb-3" routerLink="/crearProductos">Registrar Productos</button>
+  <table class="table table-bordered table-hover">
+    <thead class="table-dark">
+      <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Descripcion</th>
+        <th>Stock</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let productos of productos">
+        <td>{{ productos.id }}</td>
+        <td>{{ productos.nombre }}</td>
+        <td>{{ productos.descripcion }}</td>
+        <td>{{ productos.stok }}</td>
+        <td>
+          <button class="btn btn-sm btn-warning me-2" [routerLink]="['/editarProductos', productos.id]">Editar</button>
+          <button  *ngIf="productos.id !== undefined"  class="btn btn-sm btn-danger" (click)="eliminar(productos.id!)"> Eliminar</button>
+
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

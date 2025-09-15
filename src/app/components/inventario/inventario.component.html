@@ -1,0 +1,19 @@
+<div class="container mt-4">
+  <h2>{{ esActualizacion ? 'Editar Inventario' : 'Registrar Inventario' }}</h2>
+  <form (ngSubmit)="guardar()" class="mt-3">
+    <div class="mb-3">
+      <label class="form-label">ProductoId</label>
+      <input type="text" class="form-control" [(ngModel)]="invenario.productoId" name="productoId" required>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">BodegaId</label>
+      <input type="text" class="form-control" [(ngModel)]="invenario.bodegaId" name="bodegaId" required>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Cantidad</label>
+    <input type="text" class="form-control" [(ngModel)]="invenario.cantidad" name="cantidad" required>
+    </div>
+    <button class="btn btn-success" type="submit">Guardar</button>
+    <button class="btn btn-secondary ms-2" routerLink="/inventarios">Cancelar</button>
+  </form>
+</div>

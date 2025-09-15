@@ -1,0 +1,24 @@
+<div class="container mt-4">
+  <h2>{{ esActualizacion ? 'Editar Movimientos' : 'Registrar Movimientos' }}</h2>
+  <form (ngSubmit)="guardar()" class="mt-3">
+    <div class="mb-3">
+      <label class="form-label">InventarioId</label>
+      <input type="number" class="form-control" [(ngModel)]="movimientos.inventarioId" name="inventarioId" required>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Tipo</label>
+      <input type="text" class="form-control" [(ngModel)]="movimientos.tipo" name="tipo" required>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Cantidad</label>
+      <input type="number" class="form-control" [(ngModel)]="movimientos.cantidad" name="cantidad" required>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">UsuarioId</label>
+      <input type="number" class="form-control" [(ngModel)]="movimientos.usuarioId" name="usuarioId" required>
+    </div>    
+    <button class="btn btn-success" type="submit">Guardar</button>
+    <button class="btn btn-secondary ms-2" routerLink="/movimientos">Cancelar</button>
+  </form>
+</div>
+
